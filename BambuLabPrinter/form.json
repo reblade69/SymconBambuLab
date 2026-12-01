@@ -1,0 +1,115 @@
+{
+    "elements": [
+        {
+            "type": "Label",
+            "caption": "Drucker im LAN (Einstellungen am Drucker: WLAN → IP, Zugangscode; Einstellungen → Gerät → Seriennummer)"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "Host",
+            "caption": "IP-Adresse des Druckers"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "Serial",
+            "caption": "Seriennummer"
+        },
+        {
+            "type": "PasswordTextBox",
+            "name": "AccessCode",
+            "caption": "LAN-Zugangscode"
+        },
+        {
+            "type": "CheckBox",
+            "name": "ReadOnly",
+            "caption": "Nur Statusanzeige (keine Befehle an den Drucker; Drucker kann im Cloud-Modus bleiben, Handy-App funktioniert weiter)"
+        },
+        {
+            "type": "CheckBox",
+            "name": "AutoConfigureIO",
+            "caption": "MQTT Client und Client Socket automatisch einrichten (TLS, Port 8883, Benutzer bblp)"
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "PushAllInterval",
+            "caption": "Vollständigen Status anfordern alle",
+            "suffix": "Sekunden",
+            "minimum": 0
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "WatchdogTimeout",
+            "caption": "Offline nach",
+            "suffix": "Sekunden ohne Meldung",
+            "minimum": 0
+        },
+        {
+            "type": "CheckBox",
+            "name": "EnableAMS",
+            "caption": "AMS-Variablen anlegen (Feuchte, Temperatur, Filament je Slot)"
+        }
+    ],
+    "actions": [
+        {
+            "type": "RowLayout",
+            "items": [
+                {
+                    "type": "Button",
+                    "caption": "IO neu einrichten",
+                    "onClick": "BBL_ConfigureIO($id);"
+                },
+                {
+                    "type": "Button",
+                    "caption": "Status abfragen",
+                    "onClick": "BBL_RequestFullStatus($id); BBL_RequestVersion($id);"
+                }
+            ]
+        },
+        {
+            "type": "Label",
+            "caption": "Die folgenden Knöpfe funktionieren nur ohne „Nur Statusanzeige“ und mit LAN- + Entwicklermodus am Drucker."
+        },
+        {
+            "type": "RowLayout",
+            "items": [
+                {
+                    "type": "Button",
+                    "caption": "Licht an",
+                    "onClick": "BBL_SetLight($id, true);"
+                },
+                {
+                    "type": "Button",
+                    "caption": "Licht aus",
+                    "onClick": "BBL_SetLight($id, false);"
+                },
+                {
+                    "type": "Button",
+                    "caption": "Pause",
+                    "onClick": "BBL_Pause($id);"
+                },
+                {
+                    "type": "Button",
+                    "caption": "Fortsetzen",
+                    "onClick": "BBL_Resume($id);"
+                }
+            ]
+        }
+    ],
+    "status": [
+        {
+            "code": 102,
+            "icon": "active",
+            "caption": "Aktiv"
+        },
+        {
+            "code": 104,
+            "icon": "inactive",
+            "caption": "Inaktiv"
+        },
+        {
+            "code": 201,
+            "icon": "error",
+            "caption": "IP-Adresse, Seriennummer und LAN-Zugangscode eintragen"
+        }
+    ]
+}

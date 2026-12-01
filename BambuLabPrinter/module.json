@@ -1,0 +1,11 @@
+{
+    "id": "{507E928D-DB17-47DC-B1F9-D19DC69CADC0}",
+    "name": "BambuLabPrinter",
+    "type": 3,
+    "vendor": "Bambu Lab",
+    "aliases": ["Bambu Lab Drucker (H2C/H2D/X1/P1/A1)"],
+    "parentRequirements": ["{043EA491-0325-4ADD-8FC2-A30C8EEB4D3F}"],
+    "childRequirements": [],
+    "implemented": ["{7F7632D9-FA40-4F38-8DEA-C83CD4325A32}"],
+    "prefix": "BBL"
+}
