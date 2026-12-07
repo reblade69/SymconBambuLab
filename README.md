@@ -21,6 +21,8 @@ Standardmäßig ist es eine **reine Statusanzeige**: Der Drucker bleibt im norma
 8. [Fehlersuche](#fehlersuche)
 9. [Optional: Steuern aus Symcon](#optional-steuern-aus-symcon)
 10. [Technische Details](#technische-details)
+11. [Entstehung](#entstehung)
+12. [Haftungsausschluss](#haftungsausschluss)
 
 ---
 
@@ -177,6 +179,21 @@ BBL_SendGCode($id, 'M104 S0');
 - Temperaturen der H2-Serie werden aus den gepackten Werten (`low16` = Ist, `high16` = Soll) entschlüsselt.
 - Kamera (H2C): RTSPS-Stream unter `rtsps://bblp:<Zugangscode>@<IP>:322/streaming/live/1` – nicht Teil des Moduls, lässt sich z. B. über go2rtc einbinden.
 
----
+## Entstehung
 
-Dieses Modul ist kein offizielles Produkt von Bambu Lab. Nutzung auf eigene Verantwortung.
+Dieses Modul wurde von Reblade gemeinsam mit **Claude** (KI-Assistent von Anthropic) entwickelt.
+Konzept, Tests auf dem eigenen System und Freigabe liegen bei Reblade; große Teile des Codes und der
+Dokumentation hat Claude geschrieben.
+
+## Haftungsausschluss
+
+Die Nutzung dieses Moduls erfolgt **auf eigene Gefahr**. Die Software wird „wie besehen“ (*as is*)
+bereitgestellt, **ohne jede Gewährleistung oder Garantie**, weder ausdrücklich noch stillschweigend,
+insbesondere nicht für Funktionsfähigkeit, Fehlerfreiheit oder Eignung für einen bestimmten Zweck.
+
+Soweit gesetzlich zulässig, übernehmen die Autoren **keine Haftung** für Schäden jeglicher Art, die
+aus der Nutzung oder Nichtnutzung des Moduls entstehen – etwa Abstürze, Fehlfunktionen oder Datenverlust in IP-Symcon, fehlgeschlagene Drucke oder Schäden am Drucker. Befehle an den Drucker (z. B. Pause, Stopp, Licht, G-Code) werden ohne weitere Sicherheitsabfrage gesendet; ein 3D-Drucker sollte nie unbeaufsichtigt ferngesteuert werden. Bitte vor der
+Installation ein Backup der Symcon-Installation anlegen.
+
+Dies ist kein offizielles Produkt von Bambu Lab, der Symcon GmbH oder von Anthropic.
+Alle genannten Marken gehören ihren jeweiligen Inhabern.

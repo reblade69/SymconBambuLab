@@ -21,6 +21,8 @@ By default it is a **status display only**: the printer stays in normal cloud mo
 8. [Troubleshooting](#troubleshooting)
 9. [Optional: controlling the printer from Symcon](#optional-controlling-the-printer-from-symcon)
 10. [Technical details](#technical-details)
+11. [Origin](#origin)
+12. [Disclaimer](#disclaimer)
 
 ---
 
@@ -181,6 +183,20 @@ BBL_SendGCode($id, 'M104 S0');
 - Temperatures of the H2 series are decoded from packed values (`low16` = actual, `high16` = target).
 - Camera (H2C): RTSPS stream at `rtsps://bblp:<access code>@<ip>:322/streaming/live/1`. It is not part of the module and can be integrated, for example, via go2rtc.
 
----
+## Origin
 
-This module is not an official Bambu Lab product. Use at your own risk.
+This module was developed by Reblade together with **Claude** (AI assistant by Anthropic).
+Concept, testing on a real system and release are Reblade's; large parts of the code and documentation
+were written by Claude.
+
+## Disclaimer
+
+Use this module **at your own risk**. The software is provided "as is", **without warranty of any
+kind**, express or implied, including but not limited to the warranties of merchantability, fitness
+for a particular purpose and non-infringement.
+
+To the extent permitted by law, the authors accept **no liability** for any damage arising from the
+use of, or inability to use, this module – such as crashes, malfunctions or data loss in IP-Symcon, failed prints or damage to the printer. Commands to the printer (e.g. pause, stop, light, G-code) are sent without further confirmation; never control a 3D printer remotely without supervision. Please back up your Symcon installation
+before installing.
+
+This is not an official product of Bambu Lab, Symcon GmbH or Anthropic. All trademarks belong to their respective owners.
