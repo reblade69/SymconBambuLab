@@ -25,11 +25,6 @@
             "caption": "Nur Statusanzeige (keine Befehle an den Drucker; Drucker kann im Cloud-Modus bleiben, Handy-App funktioniert weiter)"
         },
         {
-            "type": "CheckBox",
-            "name": "AutoConfigureIO",
-            "caption": "MQTT Client und Client Socket automatisch einrichten (TLS, Port 8883, Benutzer bblp)"
-        },
-        {
             "type": "NumberSpinner",
             "name": "PushAllInterval",
             "caption": "Vollständigen Status anfordern alle",
@@ -51,12 +46,16 @@
     ],
     "actions": [
         {
+            "type": "Label",
+            "caption": "Nach dem Übernehmen einmal „Verbindung einrichten“ klicken. Das trägt Adresse, TLS, Port 8883 und Zugangscode in den eigenen MQTT Client und Client Socket ein. Nach einer Änderung von IP-Adresse, Seriennummer oder Zugangscode wiederholen."
+        },
+        {
             "type": "RowLayout",
             "items": [
                 {
                     "type": "Button",
-                    "caption": "IO neu einrichten",
-                    "onClick": "BBL_ConfigureIO($id);"
+                    "caption": "Verbindung einrichten",
+                    "onClick": "echo BBL_ConfigureIO($id) ? 'Verbindung eingerichtet.' : 'Nicht eingerichtet: Einstellungen unvollständig, oder MQTT Client bzw. Client Socket fehlt oder wird auch von anderen Instanzen genutzt.';"
                 },
                 {
                     "type": "Button",
