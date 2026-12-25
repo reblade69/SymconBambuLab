@@ -64,6 +64,8 @@ You **do not have to enable LAN-only mode** for this. The access code is display
 
 ## Installation in Symcon
 
+> **Important:** Back up your Symcon system before installing.
+
 1. Open the Symcon console (SymBox: `http://<symbox-ip>:3777/console`).
 2. Open **Core Instances → Modules** → **Add** → enter the following address:
    ```
