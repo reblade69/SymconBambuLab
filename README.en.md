@@ -190,6 +190,7 @@ BBL_SendGCode($id, 'M104 S0');
 
 | Version | Change |
 | --- | --- |
+| 1.1.1 | Added the documentation link to `module.json`, no other change. |
 | 1.1 | New instances get their own MQTT Client. MQTT Client and Client Socket are only changed by the button **Verbindung einrichten**, and never if other instances use them. Existing instances keep running unchanged. |
 | 1.0 | First version |
 
