@@ -186,6 +186,7 @@ BBL_SendGCode($id, 'M104 S0');
 
 | Version | Änderung |
 | --- | --- |
+| 1.1.1 | Link zur Dokumentation in `module.json` ergänzt, sonst keine Änderung. |
 | 1.1 | Neue Instanzen bekommen einen eigenen MQTT Client. MQTT Client und Client Socket werden nur noch per Knopf **Verbindung einrichten** geändert, und nie, wenn andere Instanzen daran hängen. Bestehende Instanzen laufen unverändert weiter. |
 | 1.0 | Erste Version |
 
