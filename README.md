@@ -21,8 +21,9 @@ Standardmäßig ist es eine **reine Statusanzeige**: Der Drucker bleibt im norma
 8. [Fehlersuche](#fehlersuche)
 9. [Optional: Steuern aus Symcon](#optional-steuern-aus-symcon)
 10. [Technische Details](#technische-details)
-11. [Entstehung](#entstehung)
-12. [Haftungsausschluss](#haftungsausschluss)
+11. [Änderungen](#änderungen)
+12. [Entstehung](#entstehung)
+13. [Haftungsausschluss](#haftungsausschluss)
 
 ---
 
@@ -70,9 +71,12 @@ Den **LAN-only-Modus muss man dafür nicht einschalten** – der Zugangscode wir
    ```
 3. Im Objektbaum **„+“ → Instanz** → **BambuLabPrinter** (Hersteller *Bambu Lab*) auswählen.
    Symcon legt dabei automatisch einen **MQTT Client** und einen **Client Socket** an.
-4. In der Instanz **Seriennummer** und **Zugangscode** eintragen → **Übernehmen**.
+4. In der Instanz **IP-Adresse**, **Seriennummer** und **Zugangscode** eintragen → **Übernehmen**.
+5. Auf **Verbindung einrichten** klicken.
 
-Das Modul richtet den MQTT Client und den Client Socket automatisch ein. Nach wenigen Sekunden sollten die Variablen gefüllt sein.
+Erst dieser Klick trägt die Daten in den MQTT Client und den Client Socket ein. Nach wenigen Sekunden sollten die Variablen gefüllt sein. Ändern sich später IP-Adresse, Seriennummer oder Zugangscode, den Knopf nach dem Übernehmen noch einmal drücken.
+
+Hängen an dem MQTT Client oder Client Socket noch andere Instanzen, ändert das Modul dort nichts. Dann der Drucker-Instanz über **Gateway ändern** einen eigenen MQTT Client geben.
 
 **Updates:** Unter *Kern Instanzen → Modules* das Modul auswählen und auf **Aktualisieren** klicken.
 
@@ -84,7 +88,6 @@ Das Modul richtet den MQTT Client und den Client Socket automatisch ein. Nach we
 | Seriennummer | – | Seriennummer vom Drucker-Display |
 | LAN-Zugangscode | – | 8-stelliger Code vom Drucker-Display |
 | Nur Statusanzeige | an | Es werden keine Befehle an den Drucker geschickt |
-| MQTT Client und Client Socket automatisch einrichten | an | Setzt Host, Port 8883, SSL, Benutzer `bblp`, Passwort und Abo |
 | Vollständigen Status anfordern alle | 300 s | Regelmäßige Komplettabfrage (0 = aus) |
 | Offline nach | 120 s | Ohne Meldung in dieser Zeit wird „Online“ auf aus gesetzt |
 | AMS-Variablen anlegen | an | Legt Variablen für AMS-Einheiten und Slots an |
@@ -124,7 +127,7 @@ HMS-Codes (z. B. `HMS_0300_0100_0001_0001`) lassen sich im [Bambu Lab Wiki](http
 ```php
 BBL_RequestFullStatus($id);   // kompletten Status anfordern
 BBL_RequestVersion($id);      // Firmware-Version abfragen
-BBL_ConfigureIO($id);         // MQTT Client und Client Socket neu einrichten
+BBL_ConfigureIO($id);         // wie der Knopf „Verbindung einrichten“
 ```
 
 Beispiel – Benachrichtigung, wenn der Druck fertig ist (Ereignis auf Variable „Status“, Wert = 4):
@@ -138,7 +141,7 @@ WFC_PushNotification(12345, 'Bambu Lab', 'Druck ist fertig!', '', 0);
 
 **„Online“ bleibt aus / keine Werte**
 
-1. In der Instanz auf **Debug** klicken und die Meldungen ansehen.
+1. In der Instanz auf **Verbindung einrichten** klicken, dann auf **Debug** und die Meldungen ansehen.
 2. Client Socket prüfen: Host = IP-Adresse des Druckers, Port `8883`, *SSL verwenden* an, *Zertifikat prüfen* aus, *Geöffnet* an.
 3. MQTT Client prüfen: Benutzer `bblp`, Passwort = Zugangscode, Abo `device/<Seriennummer>/report` (nicht `#`).
 4. Seriennummer und Zugangscode auf Tippfehler prüfen (Groß-/Kleinschreibung beachten).
@@ -178,6 +181,13 @@ BBL_SendGCode($id, 'M104 S0');
 - Instanzkette in Symcon: `BambuLabPrinter` → `MQTT Client` → `Client Socket (SSL)`
 - Temperaturen der H2-Serie werden aus den gepackten Werten (`low16` = Ist, `high16` = Soll) entschlüsselt.
 - Kamera (H2C): RTSPS-Stream unter `rtsps://bblp:<Zugangscode>@<IP>:322/streaming/live/1` – nicht Teil des Moduls, lässt sich z. B. über go2rtc einbinden.
+
+## Änderungen
+
+| Version | Änderung |
+| --- | --- |
+| 1.1 | Neue Instanzen bekommen einen eigenen MQTT Client. MQTT Client und Client Socket werden nur noch per Knopf **Verbindung einrichten** geändert, und nie, wenn andere Instanzen daran hängen. Bestehende Instanzen laufen unverändert weiter. |
+| 1.0 | Erste Version |
 
 ## Entstehung
 

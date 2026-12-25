@@ -21,8 +21,9 @@ By default it is a **status display only**: the printer stays in normal cloud mo
 8. [Troubleshooting](#troubleshooting)
 9. [Optional: controlling the printer from Symcon](#optional-controlling-the-printer-from-symcon)
 10. [Technical details](#technical-details)
-11. [Origin](#origin)
-12. [Disclaimer](#disclaimer)
+11. [Changes](#changes)
+12. [Origin](#origin)
+13. [Disclaimer](#disclaimer)
 
 ---
 
@@ -70,9 +71,12 @@ You **do not have to enable LAN-only mode** for this. The access code is display
    ```
 3. In the object tree, choose **"+" → Instance** → select **BambuLabPrinter** (manufacturer *Bambu Lab*).
    Symcon automatically creates an **MQTT Client** and a **Client Socket**.
-4. In the instance, enter the **serial number** and the **access code** → **Apply**.
+4. In the instance, enter the **IP address**, the **serial number** and the **access code** → **Apply**.
+5. Click **Verbindung einrichten** (set up connection).
 
-The module sets up the MQTT Client and the Client Socket automatically. After a few seconds, the variables should be filled.
+Only this click writes the data to the MQTT Client and the Client Socket. After a few seconds, the variables should be filled. If the IP address, serial number or access code changes later, apply and click the button again.
+
+If other instances use the same MQTT Client or Client Socket, the module changes nothing there. In that case, give the printer instance its own MQTT Client via **Change gateway**.
 
 **Updates:** Under *Core Instances → Modules*, select the module and click **Update**.
 
@@ -84,7 +88,6 @@ The module sets up the MQTT Client and the Client Socket automatically. After a 
 | Serial number | none | Serial number from the printer display |
 | LAN access code | none | 8-character code from the printer display |
 | Status display only | on | No commands are sent to the printer |
-| Set up MQTT Client and Client Socket automatically | on | Sets host, port 8883, SSL, user `bblp`, password and subscription |
 | Request full status every | 300 s | Regular full query (0 = off) |
 | Offline after | 120 s | If no message arrives within this time, "Online" is set to off |
 | Create AMS variables | on | Creates variables for AMS units and slots |
@@ -128,7 +131,7 @@ HMS codes (for example `HMS_0300_0100_0001_0001`) can be looked up in the [Bambu
 ```php
 BBL_RequestFullStatus($id);   // request the full status
 BBL_RequestVersion($id);      // query the firmware version
-BBL_ConfigureIO($id);         // set up MQTT Client and Client Socket again
+BBL_ConfigureIO($id);         // same as the button "Verbindung einrichten"
 ```
 
 Example: notification when a print is finished (event on the variable "Status", value = 4):
@@ -142,7 +145,7 @@ WFC_PushNotification(12345, 'Bambu Lab', 'Print is finished!', '', 0);
 
 **"Online" stays off / no values**
 
-1. In the instance, click **Debug** and look at the messages.
+1. In the instance, click **Verbindung einrichten**, then **Debug**, and look at the messages.
 2. Check the Client Socket: host = printer IP, port `8883`, *Use SSL* on, *Verify certificate* off, *Open* on.
 3. Check the MQTT Client: user `bblp`, password = access code, subscription `device/<serial number>/report` (not `#`).
 4. Check the serial number and access code for typing errors (mind upper and lower case).
@@ -182,6 +185,13 @@ BBL_SendGCode($id, 'M104 S0');
 - Instance chain in Symcon: `BambuLabPrinter` → `MQTT Client` → `Client Socket (SSL)`
 - Temperatures of the H2 series are decoded from packed values (`low16` = actual, `high16` = target).
 - Camera (H2C): RTSPS stream at `rtsps://bblp:<access code>@<ip>:322/streaming/live/1`. It is not part of the module and can be integrated, for example, via go2rtc.
+
+## Changes
+
+| Version | Change |
+| --- | --- |
+| 1.1 | New instances get their own MQTT Client. MQTT Client and Client Socket are only changed by the button **Verbindung einrichten**, and never if other instances use them. Existing instances keep running unchanged. |
+| 1.0 | First version |
 
 ## Origin
 

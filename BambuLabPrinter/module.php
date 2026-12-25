@@ -76,7 +76,6 @@ class BambuLabPrinter extends IPSModule
         $this->RegisterPropertyString('Host', '');
         $this->RegisterPropertyString('Serial', '');
         $this->RegisterPropertyString('AccessCode', '');
-        $this->RegisterPropertyBoolean('AutoConfigureIO', true);
         $this->RegisterPropertyInteger('PushAllInterval', 300);
         $this->RegisterPropertyInteger('WatchdogTimeout', 120);
         $this->RegisterPropertyBoolean('EnableAMS', true);
@@ -87,7 +86,8 @@ class BambuLabPrinter extends IPSModule
         $this->RegisterTimer('PushAll', 0, 'BBL_RequestFullStatus($_IPS[\'TARGET\']);');
         $this->RegisterTimer('Watchdog', 0, 'BBL_Watchdog($_IPS[\'TARGET\']);');
 
-        $this->ConnectParent(self::MQTT_CLIENT_GUID);
+        // Eigener MQTT Client: ConnectParent würde einen fremden, schon vorhandenen Client übernehmen
+        $this->RequireParent(self::MQTT_CLIENT_GUID);
     }
 
     public function ApplyChanges()
@@ -124,10 +124,6 @@ class BambuLabPrinter extends IPSModule
         }
 
         $this->registerParentStatus();
-
-        if ($this->ReadPropertyBoolean('AutoConfigureIO')) {
-            $this->ConfigureIO();
-        }
 
         if ($this->HasActiveParent()) {
             $this->RequestFullStatus();
@@ -167,19 +163,28 @@ class BambuLabPrinter extends IPSModule
     // Öffentliche Funktionen (BBL_*)
     // ------------------------------------------------------------------
 
-    /** Schreibt Host/Port/SSL/Zugangsdaten in MQTT Client und Client Socket */
+    /**
+     * Schreibt Host/Port/SSL/Zugangsdaten in MQTT Client und Client Socket.
+     *
+     * Hinweis zu den Store-Regeln (Punkt 7 und 13): IPS_SetProperty läuft nur, wenn der Benutzer den Knopf
+     * „Verbindung einrichten“ drückt. GetConfigurationForParent erreicht nur den MQTT Client, nicht den Client Socket darüber.
+     */
     public function ConfigureIO(): bool
     {
         $mqttID = $this->getParentID();
-        if ($mqttID === 0) {
-            $this->SendDebug('ConfigureIO', 'Kein MQTT Client verbunden', 0);
+        if ($mqttID === 0 || $this->GetStatus() !== 102) {
+            $this->SendDebug('ConfigureIO', 'Kein MQTT Client verbunden oder Einstellungen unvollständig', 0);
+            return false;
+        }
+        $socketID = IPS_GetInstance($mqttID)['ConnectionID'];
+        if ($this->isShared($mqttID) || ($socketID > 0 && $this->isShared($socketID))) {
+            $this->SendDebug('ConfigureIO', 'MQTT Client oder Client Socket wird auch von anderen Instanzen genutzt – nicht geändert', 0);
             return false;
         }
         $serial = trim($this->ReadPropertyString('Serial'));
         $code = trim($this->ReadPropertyString('AccessCode'));
 
         // 1) Client Socket (SSL zum Drucker)
-        $socketID = IPS_GetInstance($mqttID)['ConnectionID'];
         if ($socketID > 0) {
             $this->applyConfig($socketID, [
                 'Host'       => trim($this->ReadPropertyString('Host')),
@@ -200,7 +205,7 @@ class BambuLabPrinter extends IPSModule
             $wanted['Subscriptions'] = $this->buildSubscriptions((string) $cfg['Subscriptions'], 'device/' . $serial . '/report');
         }
         $this->applyConfig($mqttID, $wanted);
-        return true;
+        return $socketID > 0;
     }
 
     public function RequestFullStatus(): bool
@@ -613,6 +618,13 @@ class BambuLabPrinter extends IPSModule
     private function getParentID(): int
     {
         return (int) IPS_GetInstance($this->InstanceID)['ConnectionID'];
+    }
+
+    /** Hängt außer dieser Kette noch eine andere Instanz an $id? */
+    private function isShared(int $id): bool
+    {
+        $children = array_filter(IPS_GetInstanceList(), fn ($child) => IPS_GetInstance($child)['ConnectionID'] === $id);
+        return count($children) > 1;
     }
 
     private function registerParentStatus(): void
