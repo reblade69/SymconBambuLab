@@ -1,5 +1,8 @@
 # SymconBambuLab
 
+> [!CAUTION]
+> **Always back up your Symcon system before installing!**
+
 [Deutsch](README.md) | **English**
 
 IP-Symcon module for **Bambu Lab 3D printers** (developed for the **H2C**, also works with H2D, X1, P1 and A1).
