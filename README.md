@@ -64,6 +64,8 @@ Den **LAN-only-Modus muss man dafür nicht einschalten** – der Zugangscode wir
 
 ## Installation in Symcon
 
+> **Wichtig:** Vor der Installation ein Backup des Symcon-Systems anlegen.
+
 1. Symcon-Konsole öffnen (SymBox: `http://<SymBox-IP>:3777/console`).
 2. **Kern Instanzen → Modules** öffnen → **Hinzufügen** → folgende Adresse eintragen:
    ```
